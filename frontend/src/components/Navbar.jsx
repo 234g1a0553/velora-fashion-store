@@ -4,6 +4,7 @@ function Navbar() {
   return (
     <nav className="navbar">
       <Link to="/">VÉLORA</Link>
+      <Link to="/products">Products</Link>
       <Link to="/login">Login</Link>
       <Link to="/register">Register</Link>
     </nav>
