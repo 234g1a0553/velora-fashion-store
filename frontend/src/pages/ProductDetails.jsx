@@ -2,10 +2,12 @@ import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { sampleProducts } from '../services/sampleProducts'
 import { useCart } from '../hooks/useCart'
+import { useWishlist } from '../hooks/useWishlist'
 
 function ProductDetails() {
   const { id } = useParams()
   const { addToCart } = useCart()
+  const { isInWishlist, addToWishlist, removeFromWishlist } = useWishlist()
   const [message, setMessage] = useState('')
   const product = sampleProducts.find((p) => p.id === Number(id))
 
@@ -23,6 +25,16 @@ function ProductDetails() {
     setMessage('Added to cart')
   }
 
+  const inWishlist = isInWishlist(product.id)
+
+  const handleWishlist = () => {
+    if (inWishlist) {
+      removeFromWishlist(product.id)
+    } else {
+      addToWishlist(product)
+    }
+  }
+
   return (
     <div className="container">
       <Link to="/products">Back to products</Link>
@@ -36,6 +48,9 @@ function ProductDetails() {
 
       <button onClick={handleAdd} disabled={product.stock === 0}>
         Add to Cart
+      </button>{' '}
+      <button onClick={handleWishlist}>
+        {inWishlist ? 'Remove from Wishlist' : 'Add to Wishlist'}
       </button>
       {message && <p className="success">{message}</p>}
     </div>
