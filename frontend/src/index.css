@@ -61,3 +61,8 @@ body {
   border: 1px solid #ccc;
   padding: 12px;
 }
+.cart-item {
+  border: 1px solid #ccc;
+  padding: 12px;
+  margin-bottom: 12px;
+}
